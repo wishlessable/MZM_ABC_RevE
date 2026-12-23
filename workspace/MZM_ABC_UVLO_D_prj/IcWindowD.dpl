@@ -1,0 +1,74 @@
+<Qucs Schematic 26.2.0>
+<Properties>
+  <View=0,0,1730,1214,0.54,0,0>
+  <Grid=10,10,0>
+  <DataSet=IcWindowD.dat>
+  <DataDisplay=IcWindowD.sch>
+  <OpenDisplay=0>
+  <Script=IcWindowD.m>
+  <RunScript=0>
+  <showFrame=0>
+  <FrameText0=RoF>
+  <FrameText1=MZM>
+  <FrameText2=TSMC 180 nm>
+  <FrameText3=Thermal>
+</Properties>
+<Symbol>
+</Symbol>
+<Components>
+</Components>
+<Wires>
+</Wires>
+<Diagrams>
+  <Rect 113 342 412 204 3 #d6e1e8 1 00 0 0 0.0005 0.0035 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "VDD (V)" "">
+    <"ngspice/run.tran.v(vd1)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(vd2)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 679 342 412 204 3 #d6e1e8 1 00 0 0 0.0005 0.0035 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "waitn (V)" "">
+    <"ngspice/run.tran.v(ct1)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(ct2)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 1245 342 412 204 3 #d6e1e8 1 00 0 0 0.0005 0.0035 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "GO (V)" "">
+    <"ngspice/run.tran.v(go1)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(go2)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 113 704 412 204 3 #d6e1e8 1 00 0 -30 120 690 0 1.76 0.025 1.91 1 -1 1 1 315 0 225 1 0 0 "Offset (ns)" "VDD (V)" "">
+    <"ngspice/detail.v(vd1)" #00776d 3 3 0 0 0>
+    <"ngspice/detail.v(vd2)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 679 704 412 204 3 #d6e1e8 1 00 0 -30 120 690 0 -25 10 35 1 -1 1 1 315 0 225 1 0 0 "Offset (ns)" "tc - ea (mV)" "">
+    <"ngspice/detail.df1" #00776d 3 3 0 0 0>
+    <"ngspice/detail.df2" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 1245 704 412 204 3 #d6e1e8 1 00 0 -30 120 690 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Offset (ns)" "OC (V)" "">
+    <"ngspice/detail.v(oc1)" #00776d 3 3 0 0 0>
+    <"ngspice/detail.v(oc2)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 113 1066 412 204 3 #d6e1e8 1 00 0 0.00115 0.0001 0.00175 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "GO (V)" "">
+    <"ngspice/run.tran.v(go1)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(go2)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 679 1066 412 204 3 #d6e1e8 1 00 0 0.0024998 0.0000004 0.002501 0 1.77 0.01 1.83 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "VDD (V)" "">
+    <"ngspice/run.tran.v(vd1)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(vd2)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 1245 1066 412 204 3 #d6e1e8 1 00 0 0.0024 0.0001 0.003 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "GO (V)" "">
+    <"ngspice/run.tran.v(go1)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(go2)" #ae4916 2 3 0 1 0>
+  </Rect>
+</Diagrams>
+<Paintings>
+  <Text 24 6 19 #15354c 0 "相同终值与不同边沿    /    核心电源">
+  <Text 768 14 12 #00776d 0 "实线为上路，虚线为下路    ·    第 4 至第 6 图相对 1.20 ms 放大">
+  <Line 18 53 1680 0 #b2c8d3 2 1>
+  <Text 28 80 14 #00776d 0 "01    核心供电的全程变化">
+  <Text 594 80 14 #275790 0 "02    计时电压">
+  <Text 1160 80 14 #275790 0 "03    两路读码许可">
+  <Text 28 442 14 #00776d 0 "04    同时回落，10 ns 与 100 ns">
+  <Text 594 442 14 #275790 0 "05    取样值减参考值">
+  <Text 1160 442 14 #275790 0 "06    核心侧比较器输出">
+  <Text 28 804 14 #00776d 0 "07    重新计时与放行">
+  <Text 594 804 14 #275790 0 "08    1.818 V 回到 1.782 V">
+  <Text 1160 804 14 #275790 0 "09    第二次回落的读码许可">
+  <Text 25 1158 12 #15354c 0 "第 1 次均从 1.89 V 降到 1.782 V。第 2 次两路均在 1.80 V ±1% 内回落，下降时间均为 100 ns。仅比较两套独立的 D 版监测器。">
+</Paintings>

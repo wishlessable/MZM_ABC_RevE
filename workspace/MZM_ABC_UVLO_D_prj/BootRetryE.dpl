@@ -1,0 +1,60 @@
+<Qucs Schematic 26.2.0>
+<Properties>
+  <View=0,0,1730,852,0.61,0,0>
+  <Grid=10,10,0>
+  <DataSet=BootRetryE.dat>
+  <DataDisplay=BootRetryE.sch>
+  <OpenDisplay=0>
+  <Script=BootRetryE.m>
+  <RunScript=0>
+  <showFrame=0>
+  <FrameText0=RoF>
+  <FrameText1=MZM>
+  <FrameText2=TSMC 180 nm>
+  <FrameText3=Thermal>
+</Properties>
+<Symbol>
+</Symbol>
+<Components>
+</Components>
+<Wires>
+</Wires>
+<Diagrams>
+  <Rect 113 342 412 204 3 #d6e1e8 1 00 0 0 0.0005 0.0032 0 -0.4 0.8 3.6 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "VDD, VH, PGD (V)" "">
+    <"ngspice/run.tran.v(vdd)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(vh)" #ae4916 2 3 0 1 0>
+    <"ngspice/run.tran.v(pgd)" #275790 2 3 0 0 0>
+  </Rect>
+  <Rect 679 342 412 204 3 #d6e1e8 1 00 0 0 0.0005 0.0032 0 -0.2 0.4 1.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "kill, flip" "">
+    <"ngspice/run.tran.v(kill)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(flip)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 1245 342 412 204 3 #d6e1e8 1 00 0 0 0.0005 0.0032 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "csb, waitn (V)" "">
+    <"ngspice/run.tran.v(csb)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(waitn)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 113 704 412 204 3 #d6e1e8 1 00 0 0 0.0005 0.0032 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "rtry, go (V)" "">
+    <"ngspice/run.tran.v(xboot.rtry)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(go)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 679 704 412 204 3 #d6e1e8 1 00 0 0 0.0005 0.0032 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "valid, fault (V)" "">
+    <"ngspice/run.tran.v(valid)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(fault)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 1245 704 412 204 3 #d6e1e8 1 00 0 0.0013999 1e-08 0.00140006 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "fault, rtry, waitn (V)" "">
+    <"ngspice/run.tran.v(fault)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(xboot.rtry)" #ae4916 2 3 0 1 0>
+    <"ngspice/run.tran.v(waitn)" #275790 2 3 0 0 0>
+  </Rect>
+</Diagrams>
+<Paintings>
+  <Text 24 6 19 #15354c 0 "E 版读码重读    /    总线瞬断、保持中翻位与连续失败">
+  <Line 18 53 1680 0 #b2c8d3 2 1>
+  <Text 28 80 14 #00776d 0 "01    电源与供电有效">
+  <Text 594 80 14 #275790 0 "02    故障注入">
+  <Text 1160 80 14 #275790 0 "03    片选与计时节点">
+  <Text 28 442 14 #00776d 0 "04    重读请求与读码许可">
+  <Text 594 442 14 #275790 0 "05    校验结果">
+  <Text 1160 442 14 #275790 0 "06    翻位后约 60 ns">
+  <Text 26 796 12 #15354c 0 "时间单位为秒。kill 为 1 时 so 被拉到地。每次 fault 之后 rtry 出现一个短脉冲，约 400 µs 后片选再次拉低。">
+</Paintings>

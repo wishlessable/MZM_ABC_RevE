@@ -1,0 +1,3 @@
+# -text：逐字节保存，不做换行转换；自检清单和 README 指纹都按原始字节计算。
+# filter=localname：入库时把路径里的 Windows 用户名换成占位符，检出时换回，规则由 setup_repo.py 写进本机 .git/config。
+* -text filter=localname

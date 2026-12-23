@@ -1,0 +1,59 @@
+<Qucs Schematic 26.2.0>
+<Properties>
+  <View=0,0,1730,852,0.61,0,0>
+  <Grid=10,10,0>
+  <DataSet=BiasIC_DWideRC.dat>
+  <DataDisplay=BiasIC_DWideRC.sch>
+  <OpenDisplay=0>
+  <Script=BiasIC_DWideRC.m>
+  <RunScript=0>
+  <showFrame=0>
+  <FrameText0=RoF>
+  <FrameText1=MZM>
+  <FrameText2=TSMC 180 nm>
+  <FrameText3=Thermal>
+</Properties>
+<Symbol>
+</Symbol>
+<Components>
+</Components>
+<Wires>
+</Wires>
+<Diagrams>
+  <Rect 113 342 412 204 3 #d6e1e8 1 00 0 0 0.0001 0.0007 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "vsup, VDD, go (V)" "">
+    <"ngspice/run.tran.v(vsup)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(vdd)" #ae4916 2 3 0 1 0>
+    <"ngspice/run.tran.v(go)" #275790 2 3 0 0 0>
+  </Rect>
+  <Rect 679 342 412 204 3 #d6e1e8 1 00 0 0.00055 2e-05 0.00063 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "csb, valid (V)" "">
+    <"ngspice/run.tran.v(csb)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(valid)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 1245 342 412 204 3 #d6e1e8 1 00 0 0.10998 2e-05 0.1101 0 1.76 0.03 1.91 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "vsup, VDD (V)" "">
+    <"ngspice/run.tran.v(vsup)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(vdd)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 113 704 412 204 3 #d6e1e8 1 00 0 0 0.02 0.14 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "go, csb (V)" "">
+    <"ngspice/run.tran.v(go)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(csb)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 679 704 412 204 3 #d6e1e8 1 00 0 0 0.02 0.14 0 -100 20 20 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "Error (deg)" "">
+    <"ngspice/run.tran.errdeg" #00776d 3 3 0 0 0>
+  </Rect>
+  <Rect 1245 704 412 204 3 #d6e1e8 1 00 0 0.1349995 5e-07 0.135002 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "vsup, VDD, go (V)" "">
+    <"ngspice/run.tran.v(vsup)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(vdd)" #ae4916 2 3 0 1 0>
+    <"ngspice/run.tran.v(go)" #275790 2 3 0 0 0>
+  </Rect>
+</Diagrams>
+<Paintings>
+  <Text 24 6 19 #15354c 0 "E 版核心电源 RC    /    回落 108 mV 与上游短路">
+  <Line 18 53 1680 0 #b2c8d3 2 1>
+  <Text 28 80 14 #00776d 0 "01    上电：板级与芯片电源">
+  <Text 594 80 14 #275790 0 "02    首次读码与校验">
+  <Text 1160 80 14 #275790 0 "03    110 ms 回落 108 mV">
+  <Text 28 442 14 #00776d 0 "04    读码许可与片选，全程">
+  <Text 594 442 14 #275790 0 "05    相位误差，全程">
+  <Text 1160 442 14 #275790 0 "06    135 ms 上游短路">
+  <Text 26 796 12 #15354c 0 "时间单位为秒。回落时 go 保持为高，片选全程只拉低一次。短路后 go 应在 VDD 降到 1.70 V 之前撤销。">
+</Paintings>

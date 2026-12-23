@@ -1,0 +1,21 @@
+<Qucs Library 26.2.0 "MZMUVLO">
+
+<Component MimArray>
+  <Description>
+Parallel MIM bank for MZM supervisor. Lt and Wt are single cell dimensions (4 to 30 um). Npar is a positive integer. Requires the local TSMC18 model library.
+  </Description>
+  <Spice>
+.SUBCKT MZMUVLO_MimArray ref p n Lt=27.87u Wt=27.87u Npar=9
+Xcore p n mimcap_2p0_sin_3ds lt={Lt} wt={Wt} mf={Npar}
+.ENDS MZMUVLO_MimArray
+  </Spice>
+  <Symbol>
+    <.ID -20 16 Cb "1=Lt=27.87u=Single cell length in metres=" "1=Wt=27.87u=Single cell width in metres=" "1=Npar=9=Count in parallel=">
+    <.PortSym -30 0 1 0 P>
+    <.PortSym 30 0 2 180 N>
+    <Line -30 0 26 0 #083e64 2 1>
+    <Line 4 0 26 0 #083e64 2 1>
+    <Line -4 -11 0 22 #083e64 3 1>
+    <Line 4 -11 0 22 #083e64 3 1>
+  </Symbol>
+</Component>

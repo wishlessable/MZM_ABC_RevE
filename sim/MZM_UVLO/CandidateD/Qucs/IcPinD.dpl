@@ -1,0 +1,74 @@
+<Qucs Schematic 26.2.0>
+<Properties>
+  <View=0,0,1730,1214,0.54,0,0>
+  <Grid=10,10,0>
+  <DataSet=IcPinD.dat>
+  <DataDisplay=IcPinD.sch>
+  <OpenDisplay=0>
+  <Script=IcPinD.m>
+  <RunScript=0>
+  <showFrame=0>
+  <FrameText0=RoF>
+  <FrameText1=MZM>
+  <FrameText2=TSMC 180 nm>
+  <FrameText3=Thermal>
+</Properties>
+<Symbol>
+</Symbol>
+<Components>
+</Components>
+<Wires>
+</Wires>
+<Diagrams>
+  <Rect 113 342 412 204 3 #d6e1e8 1 00 0 0.00000004 0.00000001 0.00000010 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "cmd, rdy1 (V)" "">
+    <"ngspice/run.tran.v(cmd)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(rdy1)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 679 342 412 204 3 #d6e1e8 1 00 0 0.00000004 0.00000001 0.00000010 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "rdy1, arm1 (V)" "">
+    <"ngspice/run.tran.v(rdy1)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(arm1)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 1245 342 412 204 3 #d6e1e8 1 00 0 0.00000004 0.00000001 0.00000010 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "arm1, go1 (V)" "">
+    <"ngspice/run.tran.v(arm1)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(go1)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 113 704 412 204 3 #d6e1e8 1 00 0 0 0.0000005 0.000003 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "rdy1, rdy2 (V)" "">
+    <"ngspice/run.tran.v(rdy1)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(rdy2)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 679 704 412 204 3 #d6e1e8 1 00 0 0 0.0000005 0.000003 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "go1, go2 (V)" "">
+    <"ngspice/run.tran.v(go1)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(go2)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 1245 704 412 204 3 #d6e1e8 1 00 0 0 0.0000005 0.000003 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "ct1, ct2 (V)" "">
+    <"ngspice/run.tran.v(ct1)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(ct2)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 113 1066 412 204 3 #d6e1e8 1 00 0 0 0.0000005 0.000003 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "cmd, rdy2 (V)" "">
+    <"ngspice/run.tran.v(cmd)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(rdy2)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 679 1066 412 204 3 #d6e1e8 1 00 0 0.0000016 0.00000005 0.0000019 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "rdy2, arm2 (V)" "">
+    <"ngspice/run.tran.v(rdy2)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(arm2)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 1245 1066 412 204 3 #d6e1e8 1 00 0 0.0000016 0.00000005 0.0000019 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "arm2, go2 (V)" "">
+    <"ngspice/run.tran.v(arm2)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(go2)" #ae4916 2 3 0 1 0>
+  </Rect>
+</Diagrams>
+<Paintings>
+  <Text 24 6 19 #15354c 0 "撤销就绪信号    /    1 kΩ 主动驱动和高阻释放">
+  <Text 791 14 12 #00776d 0 "绿色实线为前者，橙色虚线为后者    ·    50 ns 开始撤销">
+  <Line 18 53 1680 0 #b2c8d3 2 1>
+  <Text 28 80 14 #00776d 0 "01    主动驱动的输入">
+  <Text 594 80 14 #275790 0 "02    主动路径的门控">
+  <Text 1160 80 14 #275790 0 "03    主动路径的读码许可">
+  <Text 28 442 14 #00776d 0 "04    两种接法的输入电压">
+  <Text 594 442 14 #275790 0 "05    两路读码许可">
+  <Text 1160 442 14 #275790 0 "06    两路定时电容">
+  <Text 28 804 14 #00776d 0 "07    断开驱动后的输入放电">
+  <Text 594 804 14 #275790 0 "08    高阻路径的门控">
+  <Text 1160 804 14 #275790 0 "09    高阻路径的读码许可">
+  <Text 26 1158 12 #15354c 0 "两路均保持 VDD 为 1.89 V，并已通过片上检测。观察 550 ns 时的 GO。高阻释放的时间由输入电容和下拉支路共同决定。">
+</Paintings>

@@ -1,0 +1,70 @@
+<Qucs Schematic 26.2.0>
+<Properties>
+  <View=0,0,1730,1214,0.54,0,0>
+  <Grid=10,10,0>
+  <DataSet=BiasIC_DWide.dat>
+  <DataDisplay=BiasIC_DWide.sch>
+  <OpenDisplay=0>
+  <Script=BiasIC_DWide.m>
+  <RunScript=0>
+  <showFrame=0>
+  <FrameText0=RoF>
+  <FrameText1=MZM>
+  <FrameText2=TSMC 180 nm>
+  <FrameText3=Thermal>
+</Properties>
+<Symbol>
+</Symbol>
+<Components>
+</Components>
+<Wires>
+</Wires>
+<Diagrams>
+  <Rect 113 342 412 204 3 #d6e1e8 1 00 0 0 0.0001 0.0006 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "VDD, go (V)" "">
+    <"ngspice/run.tran.v(vdd)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(go)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 679 342 412 204 3 #d6e1e8 1 00 0 0.00049 0.000014 0.00056 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "CSB, valid (V)" "">
+    <"ngspice/run.tran.v(csb)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(valid)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 1245 342 412 204 3 #d6e1e8 1 00 0 0.096 0.004 0.116 0 1.76 0.03 1.91 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "VDD (V)" "">
+    <"ngspice/run.tran.v(vdd)" #00776d 3 3 0 0 0>
+  </Rect>
+  <Rect 113 704 412 204 3 #d6e1e8 1 00 0 0.109998 0.000002 0.110004 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "oc, oh (V)" "">
+    <"ngspice/run.tran.v(oc)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(oh)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 679 704 412 204 3 #d6e1e8 1 00 0 0.1098 0.0002 0.1106 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "pgd, go (V)" "">
+    <"ngspice/run.tran.v(pgd)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(go)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 1245 704 412 204 3 #d6e1e8 1 00 0 0.1098 0.0002 0.1106 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "CSB, valid (V)" "">
+    <"ngspice/run.tran.v(csb)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(valid)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 113 1066 412 204 3 #d6e1e8 1 00 0 0 0.04 0.24 0 -2 6 34 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "Heat (mW)" "">
+    <"ngspice/run.tran.heatmw" #00776d 3 3 0 0 0>
+  </Rect>
+  <Rect 679 1066 412 204 3 #d6e1e8 1 00 0 0 0.04 0.24 0 -100 25 25 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "Error (deg)" "">
+    <"ngspice/run.tran.errdeg" #00776d 3 3 0 0 0>
+  </Rect>
+  <Rect 1245 1066 412 204 3 #d6e1e8 1 00 0 0.096 0.004 0.116 0 -100 20 20 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "Error (deg)" "">
+    <"ngspice/run.tran.errdeg" #00776d 3 3 0 0 0>
+  </Rect>
+</Diagrams>
+<Paintings>
+  <Text 24 6 19 #15354c 0 "D 版    /    VDD 从 1.890 V 回落到 1.782 V">
+  <Text 791 14 12 #00776d 0 "绿色实线为前者，橙色虚线为后者    ·    VH 3.135 V   /   TT 70 ℃">
+  <Line 18 53 1680 0 #b2c8d3 2 1>
+  <Text 28 80 14 #00776d 0 "01    低端上电与放行">
+  <Text 594 80 14 #275790 0 "02    首次读码与校验">
+  <Text 1160 80 14 #275790 0 "03    核心电源升降区间">
+  <Text 28 442 14 #00776d 0 "04    核心与加热侧比较结果">
+  <Text 594 442 14 #275790 0 "05    供电判定与读码许可">
+  <Text 1160 442 14 #275790 0 "06    片选和数据有效">
+  <Text 28 804 14 #00776d 0 "07    整段加热功率">
+  <Text 594 804 14 #275790 0 "08    相位偏离正交点">
+  <Text 1160 804 14 #275790 0 "09    回落附近的相位误差">
+  <Text 26 1158 12 #15354c 0 "100 µs 升到 1.782 V，98 ms 开始用 100 µs 升到高平台。110 ms 用 100 ns 降回 1.782 V。第 4 至 6 图用于区分比较器翻转、计时复位与重新读码。">
+</Paintings>

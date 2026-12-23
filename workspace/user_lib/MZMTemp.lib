@@ -1,0 +1,134 @@
+<Qucs Library 26.2.0 "MZMTemp">
+
+<Component PNP5>
+  <Description>
+5 um emitter vertical PNP. C B E, multiplicity m. Local PDK required. mismatchflag 0
+  </Description>
+  <Spice>
+.SUBCKT MZMTemp_PNP5 ref c b e nunit=1
+Xcore c b e pnp5_mis multi={nunit} mismatchflag=0
+.ENDS MZMTemp_PNP5
+  </Spice>
+  <Symbol>
+    <.ID 35 -24 Q "1=nunit=1=Emitter units=">
+    <.PortSym 0 30 1 270 C>
+    <.PortSym -30 0 2 0 B>
+    <.PortSym 0 -30 3 90 E>
+    <Line -30 0 18 0 #083e64 2 1>
+    <Line -12 -14 0 28 #083e64 4 1>
+    <Line -12 -5 12 -12 #083e64 2 1>
+    <Line -12 5 12 12 #083e64 2 1>
+    <Line 0 -30 0 13 #083e64 2 1>
+    <Line 0 30 0 -13 #083e64 2 1>
+    <Line -8 -9 8 -1 #083e64 2 1>
+    <Line -8 -9 1 -8 #083e64 2 1>
+  </Symbol>
+</Component>
+
+<Component PNP5M>
+  <Description>
+5 um emitter vertical PNP. C B E, multiplicity m. Local PDK required. mismatchflag 1
+  </Description>
+  <Spice>
+.SUBCKT MZMTemp_PNP5M ref c b e nunit=1
+Xcore c b e pnp5_mis multi={nunit} mismatchflag=1
+.ENDS MZMTemp_PNP5M
+  </Spice>
+  <Symbol>
+    <.ID 35 -24 Q "1=nunit=1=Emitter units=">
+    <.PortSym 0 30 1 270 C>
+    <.PortSym -30 0 2 0 B>
+    <.PortSym 0 -30 3 90 E>
+    <Line -30 0 18 0 #083e64 2 1>
+    <Line -12 -14 0 28 #083e64 4 1>
+    <Line -12 -5 12 -12 #083e64 2 1>
+    <Line -12 5 12 12 #083e64 2 1>
+    <Line 0 -30 0 13 #083e64 2 1>
+    <Line 0 30 0 -13 #083e64 2 1>
+    <Line -8 -9 8 -1 #083e64 2 1>
+    <Line -8 -9 1 -8 #083e64 2 1>
+  </Symbol>
+</Component>
+
+<Component NMOS18M>
+  <Description>
+nch  |  4 terminals D G S B  |  ngspice, TSMC18 model card required
+  </Description>
+  <Spice>
+.SUBCKT MZMTemp_NMOS18M ref d g s b W=4u L=1u
+Xcore d g s b nch_mac W={W} L={L} mismatchflag=1
+.ENDS MZMTemp_NMOS18M
+  </Spice>
+  <Symbol>
+    <.ID 32 -25 M "1=W=4u=Device dimension in metres=" "1=L=1u=Device dimension in metres=">
+    <.PortSym 0 -30 1 90 D>
+    <.PortSym -30 0 2 0 G>
+    <.PortSym 0 30 3 270 S>
+    <.PortSym 20 0 4 180 B>
+    <Line -30 0 16 0 #083e64 2 1>
+    <Line -14 -14 0 28 #083e64 3 1>
+    <Line -9 -16 0 9 #083e64 3 1>
+    <Line -9 -4 0 8 #083e64 3 1>
+    <Line -9 7 0 9 #083e64 3 1>
+    <Line -9 -11 9 0 #083e64 2 1>
+    <Line -9 11 9 0 #083e64 2 1>
+    <Line 0 -30 0 19 #083e64 2 1>
+    <Line 0 30 0 -19 #083e64 2 1>
+    <Line -9 0 29 0 #083e64 2 1>
+    <Line -8 0 6 -5 #083e64 2 1>
+    <Line -8 0 6 5 #083e64 2 1>
+  </Symbol>
+</Component>
+
+<Component PMOS18M>
+  <Description>
+pch  |  4 terminals D G S B  |  ngspice, TSMC18 model card required
+  </Description>
+  <Spice>
+.SUBCKT MZMTemp_PMOS18M ref d g s b W=10u L=1u
+Xcore d g s b pch_mac W={W} L={L} mismatchflag=1
+.ENDS MZMTemp_PMOS18M
+  </Spice>
+  <Symbol>
+    <.ID 32 -25 M "1=W=10u=Device dimension in metres=" "1=L=1u=Device dimension in metres=">
+    <.PortSym 0 -30 1 90 D>
+    <.PortSym -30 0 2 0 G>
+    <.PortSym 0 30 3 270 S>
+    <.PortSym 20 0 4 180 B>
+    <Line -30 0 16 0 #083e64 2 1>
+    <Line -14 -14 0 28 #083e64 3 1>
+    <Line -9 -16 0 9 #083e64 3 1>
+    <Line -9 -4 0 8 #083e64 3 1>
+    <Line -9 7 0 9 #083e64 3 1>
+    <Line -9 -11 9 0 #083e64 2 1>
+    <Line -9 11 9 0 #083e64 2 1>
+    <Line 0 -30 0 19 #083e64 2 1>
+    <Line 0 30 0 -19 #083e64 2 1>
+    <Line -9 0 29 0 #083e64 2 1>
+    <Line 0 0 -6 -5 #083e64 2 1>
+    <Line 0 0 -6 5 #083e64 2 1>
+  </Symbol>
+</Component>
+
+<Component RpolyM>
+  <Description>
+rppolyhri | 2 terminals | high resistance poly
+  </Description>
+  <Spice>
+.SUBCKT MZMTemp_RpolyM ref p n L=125u W=2.5u
+Xcore p n rppolyhri l={L} w={W} mismatchflag=1
+.ENDS MZMTemp_RpolyM
+  </Spice>
+  <Symbol>
+    <.ID -20 14 Rf "1=L=125u=Device dimension in metres=" "1=W=2.5u=Device dimension in metres=">
+    <.PortSym -30 0 1 0 P>
+    <.PortSym 30 0 2 180 N>
+    <Line -30 0 10 0 #083e64 2 1>
+    <Line 20 0 10 0 #083e64 2 1>
+    <Line -20 -7 40 0 #083e64 2 1>
+    <Line -20 7 40 0 #083e64 2 1>
+    <Line -20 -7 0 14 #083e64 2 1>
+    <Line 20 -7 0 14 #083e64 2 1>
+  </Symbol>
+</Component>
+

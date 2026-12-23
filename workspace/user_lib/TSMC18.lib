@@ -1,0 +1,163 @@
+<Qucs Library 26.2.0 "TSMC18">
+
+<Component NMOS18>
+  <Description>
+nch  |  4 terminals D G S B  |  ngspice, TSMC18 model card required
+  </Description>
+  <Spice>
+.SUBCKT TSMC18_NMOS18 ref d g s b W=4u L=1u
+Mcore d g s b nch W={W} L={L}
+.ENDS TSMC18_NMOS18
+  </Spice>
+  <Symbol>
+    <.ID 32 -25 M "1=W=4u=Device dimension in metres=" "1=L=1u=Device dimension in metres=">
+    <.PortSym 0 -30 1 90 D>
+    <.PortSym -30 0 2 0 G>
+    <.PortSym 0 30 3 270 S>
+    <.PortSym 20 0 4 180 B>
+    <Line -30 0 16 0 #083e64 2 1>
+    <Line -14 -14 0 28 #083e64 3 1>
+    <Line -9 -16 0 9 #083e64 3 1>
+    <Line -9 -4 0 8 #083e64 3 1>
+    <Line -9 7 0 9 #083e64 3 1>
+    <Line -9 -11 9 0 #083e64 2 1>
+    <Line -9 11 9 0 #083e64 2 1>
+    <Line 0 -30 0 19 #083e64 2 1>
+    <Line 0 30 0 -19 #083e64 2 1>
+    <Line -9 0 29 0 #083e64 2 1>
+    <Line -8 0 6 -5 #083e64 2 1>
+    <Line -8 0 6 5 #083e64 2 1>
+  </Symbol>
+</Component>
+
+<Component PMOS18>
+  <Description>
+pch  |  4 terminals D G S B  |  ngspice, TSMC18 model card required
+  </Description>
+  <Spice>
+.SUBCKT TSMC18_PMOS18 ref d g s b W=10u L=1u
+Mcore d g s b pch W={W} L={L}
+.ENDS TSMC18_PMOS18
+  </Spice>
+  <Symbol>
+    <.ID 32 -25 M "1=W=10u=Device dimension in metres=" "1=L=1u=Device dimension in metres=">
+    <.PortSym 0 -30 1 90 D>
+    <.PortSym -30 0 2 0 G>
+    <.PortSym 0 30 3 270 S>
+    <.PortSym 20 0 4 180 B>
+    <Line -30 0 16 0 #083e64 2 1>
+    <Line -14 -14 0 28 #083e64 3 1>
+    <Line -9 -16 0 9 #083e64 3 1>
+    <Line -9 -4 0 8 #083e64 3 1>
+    <Line -9 7 0 9 #083e64 3 1>
+    <Line -9 -11 9 0 #083e64 2 1>
+    <Line -9 11 9 0 #083e64 2 1>
+    <Line 0 -30 0 19 #083e64 2 1>
+    <Line 0 30 0 -19 #083e64 2 1>
+    <Line -9 0 29 0 #083e64 2 1>
+    <Line 0 0 -6 -5 #083e64 2 1>
+    <Line 0 0 -6 5 #083e64 2 1>
+  </Symbol>
+</Component>
+
+<Component NMOS33>
+  <Description>
+nch3  |  4 terminals D G S B  |  ngspice, TSMC18 model card required
+  </Description>
+  <Spice>
+.SUBCKT TSMC18_NMOS33 ref d g s b W=2u L=0.6u
+Mcore d g s b nch3 W={W} L={L}
+.ENDS TSMC18_NMOS33
+  </Spice>
+  <Symbol>
+    <.ID 32 -25 M "1=W=2u=Device dimension in metres=" "1=L=0.6u=Device dimension in metres=">
+    <.PortSym 0 -30 1 90 D>
+    <.PortSym -30 0 2 0 G>
+    <.PortSym 0 30 3 270 S>
+    <.PortSym 20 0 4 180 B>
+    <Line -30 0 16 0 #083e64 2 1>
+    <Line -14 -14 0 28 #083e64 3 1>
+    <Line -9 -16 0 9 #083e64 3 1>
+    <Line -9 -4 0 8 #083e64 3 1>
+    <Line -9 7 0 9 #083e64 3 1>
+    <Line -9 -11 9 0 #083e64 2 1>
+    <Line -9 11 9 0 #083e64 2 1>
+    <Line 0 -30 0 19 #083e64 2 1>
+    <Line 0 30 0 -19 #083e64 2 1>
+    <Line -9 0 29 0 #083e64 2 1>
+    <Line -8 0 6 -5 #083e64 2 1>
+    <Line -8 0 6 5 #083e64 2 1>
+  </Symbol>
+</Component>
+
+<Component PMOS33>
+  <Description>
+pch3  |  4 terminals D G S B  |  ngspice, TSMC18 model card required
+  </Description>
+  <Spice>
+.SUBCKT TSMC18_PMOS33 ref d g s b W=5u L=0.6u
+Mcore d g s b pch3 W={W} L={L}
+.ENDS TSMC18_PMOS33
+  </Spice>
+  <Symbol>
+    <.ID 32 -25 M "1=W=5u=Device dimension in metres=" "1=L=0.6u=Device dimension in metres=">
+    <.PortSym 0 -30 1 90 D>
+    <.PortSym -30 0 2 0 G>
+    <.PortSym 0 30 3 270 S>
+    <.PortSym 20 0 4 180 B>
+    <Line -30 0 16 0 #083e64 2 1>
+    <Line -14 -14 0 28 #083e64 3 1>
+    <Line -9 -16 0 9 #083e64 3 1>
+    <Line -9 -4 0 8 #083e64 3 1>
+    <Line -9 7 0 9 #083e64 3 1>
+    <Line -9 -11 9 0 #083e64 2 1>
+    <Line -9 11 9 0 #083e64 2 1>
+    <Line 0 -30 0 19 #083e64 2 1>
+    <Line 0 30 0 -19 #083e64 2 1>
+    <Line -9 0 29 0 #083e64 2 1>
+    <Line 0 0 -6 -5 #083e64 2 1>
+    <Line 0 0 -6 5 #083e64 2 1>
+  </Symbol>
+</Component>
+
+<Component Rpoly>
+  <Description>
+rppolyhri | 2 terminals | high resistance poly
+  </Description>
+  <Spice>
+.SUBCKT TSMC18_Rpoly ref p n L=50u W=1u
+Xcore p n rppolyhri l={L} w={W}
+.ENDS TSMC18_Rpoly
+  </Spice>
+  <Symbol>
+    <.ID -20 14 Rf "1=L=50u=Device dimension in metres=" "1=W=1u=Device dimension in metres=">
+    <.PortSym -30 0 1 0 P>
+    <.PortSym 30 0 2 180 N>
+    <Line -30 0 10 0 #083e64 2 1>
+    <Line 20 0 10 0 #083e64 2 1>
+    <Line -20 -7 40 0 #083e64 2 1>
+    <Line -20 7 40 0 #083e64 2 1>
+    <Line -20 -7 0 14 #083e64 2 1>
+    <Line 20 -7 0 14 #083e64 2 1>
+  </Symbol>
+</Component>
+
+<Component Cmim>
+  <Description>
+mimcap_2p0_sin_3ds | 2 terminals | top at pin 1
+  </Description>
+  <Spice>
+.SUBCKT TSMC18_Cmim ref p n Lt=25u Wt=25u
+Xcore p n mimcap_2p0_sin_3ds lt={Lt} wt={Wt}
+.ENDS TSMC18_Cmim
+  </Spice>
+  <Symbol>
+    <.ID -20 16 Cf "1=Lt=25u=Device dimension in metres=" "1=Wt=25u=Device dimension in metres=">
+    <.PortSym -30 0 1 0 P>
+    <.PortSym 30 0 2 180 N>
+    <Line -30 0 26 0 #083e64 2 1>
+    <Line 4 0 26 0 #083e64 2 1>
+    <Line -4 -11 0 22 #083e64 3 1>
+    <Line 4 -11 0 22 #083e64 3 1>
+  </Symbol>
+</Component>

@@ -1,0 +1,19 @@
+# 工艺库：任何形式都不入库、不公开
+*.zip
+/tsmc18/
+cmn018*
+*.l
+
+# 复跑目录、数据集、波形和日志：体积大，可在 Windows 上重跑得到
+/sim/MZM_UVLO/CandidateD/reruns/
+/sim/MZM_UVLO/export_*/
+*.dat.ngspice
+*.raw
+*.plot
+*.progress
+*.log
+*.stderr
+
+# 缓存
+__pycache__/
+*.pyc

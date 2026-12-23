@@ -1,0 +1,71 @@
+<Qucs Schematic 26.2.0>
+<Properties>
+  <View=0,0,1730,1214,0.54,0,0>
+  <Grid=10,10,0>
+  <DataSet=BiasIC_EN.dat>
+  <DataDisplay=BiasIC_EN.sch>
+  <OpenDisplay=0>
+  <Script=BiasIC_EN.m>
+  <RunScript=0>
+  <showFrame=0>
+  <FrameText0=RoF>
+  <FrameText1=MZM>
+  <FrameText2=TSMC 180 nm>
+  <FrameText3=Thermal>
+</Properties>
+<Symbol>
+</Symbol>
+<Components>
+</Components>
+<Wires>
+</Wires>
+<Diagrams>
+  <Rect 113 342 412 204 3 #d6e1e8 1 00 0 0 0.0004 0.0024 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "VDD, ready (V)" "">
+    <"ngspice/run.tran.v(vdd)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(ready)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 679 342 412 204 3 #d6e1e8 1 00 0 0 0.0004 0.0024 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "pgd, arm (V)" "">
+    <"ngspice/run.tran.v(pgd)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(arm)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 1245 342 412 204 3 #d6e1e8 1 00 0 0.0016 0.0001 0.0022 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "waitn, go (V)" "">
+    <"ngspice/run.tran.v(waitn)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(go)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 113 704 412 204 3 #d6e1e8 1 00 0 0.00205 0.00003 0.00223 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "csb, valid (V)" "">
+    <"ngspice/run.tran.v(csb)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(valid)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 679 704 412 204 3 #d6e1e8 1 00 0 0.075 0.005 0.11 0 -3 0.75 1.5 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "Error (deg)" "">
+    <"ngspice/run.tran.errdeg" #00776d 3 3 0 0 0>
+  </Rect>
+  <Rect 1245 704 412 204 3 #d6e1e8 1 00 0 0 0.02 0.12 0 -2 6 34 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "Heat (mW)" "">
+    <"ngspice/run.tran.heatmw" #00776d 3 3 0 0 0>
+  </Rect>
+  <Rect 113 1066 412 204 3 #d6e1e8 1 00 0 -20 20 120 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time from warning (ns)" "ready, go (V)" "">
+    <"ngspice/detail.v(ready)" #00776d 3 3 0 0 0>
+    <"ngspice/detail.v(go)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 679 1066 412 204 3 #d6e1e8 1 00 0 -20 20 120 0 -0.4 0.8 4.4 1 -1 1 1 315 0 225 1 0 0 "Time from warning (ns)" "valid, brake (V)" "">
+    <"ngspice/detail.v(valid)" #00776d 3 3 0 0 0>
+    <"ngspice/detail.v(brake)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 1245 1066 412 204 3 #d6e1e8 1 00 0 -20 20 120 0 -2 6 34 1 -1 1 1 315 0 225 1 0 0 "Time from warning (ns)" "Heat (mW)" "">
+    <"ngspice/detail.heatmw" #00776d 3 3 0 0 0>
+  </Rect>
+</Diagrams>
+<Paintings>
+  <Text 24 6 19 #15354c 0 "D 版    /    分段升压与提前关断">
+  <Text 791 14 12 #00776d 0 "绿色实线为前者，橙色虚线为后者    ·    TT 70 ℃">
+  <Line 18 53 1680 0 #b2c8d3 2 1>
+  <Text 28 80 14 #00776d 0 "01    两段升压与外部就绪">
+  <Text 594 80 14 #275790 0 "02    片上检测与最终许可">
+  <Text 1160 80 14 #275790 0 "03    片上计时电压与读码许可">
+  <Text 28 442 14 #00776d 0 "04    片选与校验结果">
+  <Text 594 442 14 #275790 0 "05    进入正交点附近">
+  <Text 1160 442 14 #275790 0 "06    加热与关断">
+  <Text 28 804 14 #00776d 0 "07    上游撤销就绪与读码复位">
+  <Text 594 804 14 #275790 0 "08    数据失效与独立关断">
+  <Text 1160 804 14 #275790 0 "09    预告掉电时的加热功率">
+  <Text 26 1158 12 #15354c 0 "110 ms 时核心掉电。Vrdy 在掉电前 500 ns 拉低。第 7 至 9 图从告警起点计时，单位为 ns。假定上游能主动提供同电压域就绪信号。">
+</Paintings>

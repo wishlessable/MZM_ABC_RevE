@@ -1,0 +1,74 @@
+<Qucs Schematic 26.2.0>
+<Properties>
+  <View=0,0,1730,1214,0.54,0,0>
+  <Grid=10,10,0>
+  <DataSet=UvCompareD.dat>
+  <DataDisplay=UvCompareD.sch>
+  <OpenDisplay=0>
+  <Script=UvCompareD.m>
+  <RunScript=0>
+  <showFrame=0>
+  <FrameText0=RoF>
+  <FrameText1=MZM>
+  <FrameText2=TSMC 180 nm>
+  <FrameText3=Thermal>
+</Properties>
+<Symbol>
+</Symbol>
+<Components>
+</Components>
+<Wires>
+</Wires>
+<Diagrams>
+  <Rect 113 342 412 204 3 #d6e1e8 1 00 0 0 0.0004 0.0024 0 0 0.7 3.5 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "VDD, VH (V)" "">
+    <"ngspice/run.tran.v(vdd)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(vh)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 679 342 412 204 3 #d6e1e8 1 00 0 0 0.0004 0.0024 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "waitn (V)" "">
+    <"ngspice/run.tran.v(ct1)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(ct2)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 1245 342 412 204 3 #d6e1e8 1 00 0 0 0.0004 0.0024 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "GO (V)" "">
+    <"ngspice/run.tran.v(go1)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(go2)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 113 704 412 204 3 #d6e1e8 1 00 0 -2 1 3 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Offset (ns)" "OH (V)" "">
+    <"ngspice/detail.v(oh1)" #00776d 3 3 0 0 0>
+    <"ngspice/detail.v(oh2)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 679 704 412 204 3 #d6e1e8 1 00 0 -2 1 3 0 -10 20 110 1 -1 1 1 315 0 225 1 0 0 "Offset (ns)" "OC - VDD (mV)" "">
+    <"ngspice/detail.over1" #00776d 3 3 0 0 0>
+    <"ngspice/detail.over2" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 1245 704 412 204 3 #d6e1e8 1 00 0 -2 1 3 0 -10 15 65 1 -1 1 1 315 0 225 1 0 0 "Offset (ns)" "rawok - VDD (mV)" "">
+    <"ngspice/detail.buf1" #00776d 3 3 0 0 0>
+    <"ngspice/detail.buf2" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 113 1066 412 204 3 #d6e1e8 1 00 0 -2 2 10 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Offset (ns)" "PGD (V)" "">
+    <"ngspice/detail.v(pg1)" #00776d 3 3 0 0 0>
+    <"ngspice/detail.v(pg2)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 679 1066 412 204 3 #d6e1e8 1 00 0 -2 2 10 0 -10 15 65 1 -1 1 1 315 0 225 1 0 0 "Offset (ns)" "late - VDD (mV)" "">
+    <"ngspice/detail.lt1" #00776d 3 3 0 0 0>
+    <"ngspice/detail.lt2" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 1245 1066 412 204 3 #d6e1e8 1 00 0 -2 2 10 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Offset (ns)" "GO (V)" "">
+    <"ngspice/detail.v(go1)" #00776d 3 3 0 0 0>
+    <"ngspice/detail.v(go2)" #ae4916 2 3 0 1 0>
+  </Rect>
+</Diagrams>
+<Paintings>
+  <Text 24 6 19 #15354c 0 "加热电源欠压    /    C2 与 D">
+  <Text 754 14 12 #00776d 0 "绿色实线为 C2，橙色虚线为 D    ·    第 1 图显示两路电源">
+  <Line 18 53 1680 0 #b2c8d3 2 1>
+  <Text 28 80 14 #00776d 0 "01    核心与加热电源">
+  <Text 594 80 14 #275790 0 "02    片上计时电容">
+  <Text 1160 80 14 #275790 0 "03    读码许可先撤销再恢复">
+  <Text 28 442 14 #00776d 0 "04    加热侧比较器翻转">
+  <Text 594 442 14 #275790 0 "05    核心输出上冲">
+  <Text 1160 442 14 #275790 0 "06    判定门缓冲级上冲">
+  <Text 28 804 14 #00776d 0 "07    双路电源许可撤销">
+  <Text 594 804 14 #275790 0 "08    计时器反馈端上冲">
+  <Text 1160 804 14 #275790 0 "09    读码许可撤销">
+  <Text 26 1158 12 #15354c 0 "下两排以 1.218255 ms 为零点，横轴为 ns。第 5、6、8 图只放大电源附近的上冲。完整节点电压保存在 run 中。">
+</Paintings>

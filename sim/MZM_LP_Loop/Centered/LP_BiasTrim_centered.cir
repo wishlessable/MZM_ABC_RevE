@@ -1,0 +1,134 @@
+ABC v1 | exported Qucs-S circuit, supplied with hs mode
+
+
+.SUBCKT TSMC18_PMOS18 ref d g s b W=10u L=1u
+Mcore d g s b pch W={W} L={L}
+.ENDS TSMC18_PMOS18
+  
+
+.SUBCKT TSMC18_NMOS18 ref d g s b W=4u L=1u
+Mcore d g s b nch W={W} L={L}
+.ENDS TSMC18_NMOS18
+  
+
+.SUBCKT TSMC18_Cmim ref p n Lt=25u Wt=25u
+Xcore p n mimcap_2p0_sin_3ds lt={Lt} wt={Wt}
+.ENDS TSMC18_Cmim
+  
+
+.SUBCKT TSMC18_Rpoly ref p n L=50u W=1u
+Xcore p n rppolyhri l={L} w={W}
+.ENDS TSMC18_Rpoly
+  
+
+.SUBCKT TSMC18_NMOS33 ref d g s b W=2u L=0.6u
+Mcore d g s b nch3 W={W} L={L}
+.ENDS TSMC18_NMOS33
+  
+B0 pd0  0  I = 4u*v(flux) 
+
+Cpd0 0 pd0  3P 
+CL0 0 ref  2P 
+XM0p 0 ref pd0 vdd vdd TSMC18_PMOS18 W=5U L=1U
+XM0n 0 ref pd0 0 0 TSMC18_NMOS18 W=2U L=1U
+XCf0 0 ref pd0 TSMC18_Cmim Lt=25U Wt=25U
+XRf0 0 t0 pd0 TSMC18_Rpoly L=47.70U W=1U
+B1 pd1  0  I = 4u*v(flux)*ratio*(1+contrast*cos(v(phi))) 
+
+Cpd1 0 pd1  3P 
+CL1 0 sense  2P 
+XM1p 0 sense pd1 vdd vdd TSMC18_PMOS18 W=5U L=1U
+XM1n 0 sense pd1 0 0 TSMC18_NMOS18 W=2U L=1U
+XCf1 0 sense pd1 TSMC18_Cmim Lt=25U Wt=25U
+XRf2 0 _net0 pd1 TSMC18_Rpoly L=50U W=1U
+XRf1 0 sense _net0 TSMC18_Rpoly L=50U W=1U
+XMpb 0 pg pg vdd vdd TSMC18_PMOS18 W=3U L=5U
+XMref 0 vb vb 0 0 TSMC18_NMOS18 W=40U L=5U
+XMtail 0 ns vb 0 0 TSMC18_NMOS18 W=2U L=5U
+XMlp 0 ap ap vdd vdd TSMC18_PMOS18 W=8U L=8U
+XMln 0 an an vdd vdd TSMC18_PMOS18 W=8U L=8U
+XMdp 0 ap sense ns 0 TSMC18_NMOS18 W=8U L=4U
+XMdn 0 an ref ns 0 TSMC18_NMOS18 W=8U L=4U
+XMon 0 _net1 an vdd vdd TSMC18_PMOS18 W=2U L=8U
+XMop 0 _net2 ap vdd vdd TSMC18_PMOS18 W=2U L=8U
+XMcn 0 bn pg _net1 vdd TSMC18_PMOS18 W=2U L=8U
+XMcp 0 ctrl pg _net2 vdd TSMC18_PMOS18 W=2U L=8U
+XMcm 0 bn nb _net3 0 TSMC18_NMOS18 W=2U L=8U
+XMco 0 ctrl nb _net4 0 TSMC18_NMOS18 W=2U L=8U
+XMdi 0 _net3 bn 0 0 TSMC18_NMOS18 W=2U L=8U
+XMout 0 _net4 bn 0 0 TSMC18_NMOS18 W=2U L=8U
+Rb nb pg  450K tc1=0.0 tc2=0.0 
+Rs vb nb  100K tc1=0.0 tc2=0.0 
+Cint 0 ctrl  1N 
+XMh 0 hd ctrl 0 0 TSMC18_NMOS33 W=600U L=0.6U
+Rh hd vh  {RHVAL} tc1=0.0 tc2=0.0 
+XMsp 0 cmp ref vdd vdd TSMC18_PMOS18 W=4U L=5U
+XMsn 0 cmp ref 0 0 TSMC18_NMOS18 W=0.8U L=5U
+XMup 0 ok cmp vdd vdd TSMC18_PMOS18 W=2U L=1U
+XMun 0 ok cmp 0 0 TSMC18_NMOS18 W=1U L=1U
+XMvp 0 los ok vdd vdd TSMC18_PMOS18 W=2U L=1U
+XMvn 0 los ok 0 0 TSMC18_NMOS18 W=1U L=1U
+XMrst 0 ctrl los 0 0 TSMC18_NMOS33 W=2U L=2U
+VDD vdd  0 DC 1.8 PWL(0 0 100u 1.8)
+VHH vh  0 DC 3.3 PWL(0 0 100u 3.3)
+Vflux flux  0 DC 1 PWL(0 0 100u 0 200u 1 260m 1 260.1m 0.75 310m 0.75 310.1m 1.15 360m 1.15 360.1m 0 380m 0 380.1m 1)
+Vdrift drift  0 DC 0 AC 1 PWL(0 0 160m 0 160.1m 0.35 210m 0.35 210.1m -0.25)
+Bheat heat  0  V = 3.141592653589793*v(vh,hd)*v(vh,hd)/(rhval*ppi) 
+Bphase phi  0  V = v(therm)+v(drift) 
+Rth heat therm  1K tc1=0.0 tc2=0.0 
+Cth 0 therm  {TTH/1K} 
+XMtn0 0 t1 nbit0 t0 0 TSMC18_NMOS18 W=40U L=0.3U
+XMtp0 0 t0 pbit0 t1 vdd TSMC18_PMOS18 W=80U L=0.3U
+XR0 0 t0 t1 TSMC18_Rpoly L=2.1U W=4U
+XMtn1 0 t2 nbit1 t1 0 TSMC18_NMOS18 W=40U L=0.3U
+XMtp1 0 t1 pbit1 t2 vdd TSMC18_PMOS18 W=80U L=0.3U
+XR1 0 t1 t2 TSMC18_Rpoly L=3.9U W=4U
+XMtn2 0 t3 nbit2 t2 0 TSMC18_NMOS18 W=40U L=0.3U
+XMtp2 0 t2 pbit2 t3 vdd TSMC18_PMOS18 W=80U L=0.3U
+XR2 0 t2 t3 TSMC18_Rpoly L=7.5U W=4U
+XMtn3 0 ref nbit3 t3 0 TSMC18_NMOS18 W=40U L=0.3U
+XMtp3 0 t3 pbit3 ref vdd TSMC18_PMOS18 W=80U L=0.3U
+XR3 0 t3 ref TSMC18_Rpoly L=14.7U W=4U
+
+
+
+
+
+.param ktrim=8
+Bpb0 pbit0 0 V=v(vdd)*(floor(ktrim/1)-2*floor(ktrim/2))
+Bpb1 pbit1 0 V=v(vdd)*(floor(ktrim/2)-2*floor(ktrim/4))
+Bpb2 pbit2 0 V=v(vdd)*(floor(ktrim/4)-2*floor(ktrim/8))
+Bpb3 pbit3 0 V=v(vdd)*(floor(ktrim/8)-2*floor(ktrim/16))
+Bnb0 nbit0 0 V=v(vdd)-v(pbit0)
+Bnb1 nbit1 0 V=v(vdd)-v(pbit1)
+Bnb2 nbit2 0 V=v(vdd)-v(pbit2)
+Bnb3 nbit3 0 V=v(vdd)-v(pbit3)
+.lib 'cmn018_assp_v1d3_usage.l' tt_lib
+.temp 27
+.options method=gear maxord=2 reltol=1e-4 abstol=1e-12 vntol=1e-6
+.param rhval=200 ppi=50m tth=500u
+.param contrast=0.9 ratio=0.5
+
+.control
+set numdgt=12
+set wr_singlescale
+set wr_vecnames
+
+ac dec 60 0.1 10meg
+let lg=-v(therm)/v(phi)
+let lgdb=db(lg)
+let angle=180/3.141592653589793*ph(lg)
+wrdata freq.dat lgdb angle
+destroy all
+tran 50u 540m 0 50u uic
+let errdeg=v(phi)*180/3.141592653589793-90
+let heater=-1000*i(vhh)*(v(vh)-v(hd))
+let verr=1000*(v(sense)-v(ref))
+wrdata time.dat errdeg heater verr v(ctrl) v(flux) v(los) v(ref) v(sense) v(drift) i(vdd) i(vhh) v(hd) v(vh) v(vdd) v(pd0) v(pd1)
+destroy all
+destroy all
+reset
+
+exit
+.endc
+.END

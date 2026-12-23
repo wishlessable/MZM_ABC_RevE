@@ -1,0 +1,92 @@
+* Qucs 26.2.0  C:/Users/__WINUSER__/QucsWorkspace/MZM_ABC_v1_prj/DualTIA.sch
+.INCLUDE "C:/Users/__WINUSER__/Desktop/design/tools/Qucs-S-26.2.0/share/qucs-s/xspice_cmlib/include/ngspice_mathfunc.inc"
+
+.SUBCKT TSMC18_PMOS18 ref d g s b W=10u L=1u
+Mcore d g s b pch W={W} L={L}
+.ENDS TSMC18_PMOS18
+  
+
+.SUBCKT TSMC18_NMOS18 ref d g s b W=4u L=1u
+Mcore d g s b nch W={W} L={L}
+.ENDS TSMC18_NMOS18
+  
+
+.SUBCKT TSMC18_Cmim ref p n Lt=25u Wt=25u
+Xcore p n mimcap_2p0_sin_3ds lt={Lt} wt={Wt}
+.ENDS TSMC18_Cmim
+  
+
+.SUBCKT TSMC18_Rpoly ref p n L=50u W=1u
+Xcore p n rppolyhri l={L} w={W}
+.ENDS TSMC18_Rpoly
+  
+Ipd0 pd0  0 DC 4u AC 1
+Cpd0 0 pd0  3P 
+CL0 0 ref  2P 
+XM0p 0 ref pd0 vdd vdd TSMC18_PMOS18 W=10U L=1U
+XM0n 0 ref pd0 0 0 TSMC18_NMOS18 W=4U L=1U
+XCf0 0 ref pd0 TSMC18_Cmim Lt=25U Wt=25U
+XRf0 0 t0 pd0 TSMC18_Rpoly L=46.87U W=1U
+Ipd1 pd1  0 DC 2u AC 1
+Cpd1 0 pd1  3P 
+CL1 0 sense  2P 
+XM1p 0 sense pd1 vdd vdd TSMC18_PMOS18 W=10U L=1U
+XM1n 0 sense pd1 0 0 TSMC18_NMOS18 W=4U L=1U
+XCf1 0 sense pd1 TSMC18_Cmim Lt=25U Wt=25U
+XRf2 0 _net0 pd1 TSMC18_Rpoly L=50U W=1U
+XRf1 0 sense _net0 TSMC18_Rpoly L=50U W=1U
+XMtn0 0 t1 nbit0 t0 0 TSMC18_NMOS18 W=40U L=0.3U
+XMtp0 0 t0 pbit0 t1 vdd TSMC18_PMOS18 W=80U L=0.3U
+XR0 0 t0 t1 TSMC18_Rpoly L=2.1U W=4U
+XMtn1 0 t2 nbit1 t1 0 TSMC18_NMOS18 W=40U L=0.3U
+XMtp1 0 t1 pbit1 t2 vdd TSMC18_PMOS18 W=80U L=0.3U
+XR1 0 t1 t2 TSMC18_Rpoly L=3.9U W=4U
+XMtn2 0 t3 nbit2 t2 0 TSMC18_NMOS18 W=40U L=0.3U
+XMtp2 0 t2 pbit2 t3 vdd TSMC18_PMOS18 W=80U L=0.3U
+XR2 0 t2 t3 TSMC18_Rpoly L=7.5U W=4U
+XMtn3 0 ref nbit3 t3 0 TSMC18_NMOS18 W=40U L=0.3U
+XMtp3 0 t3 pbit3 ref vdd TSMC18_PMOS18 W=80U L=0.3U
+XR3 0 t3 ref TSMC18_Rpoly L=14.7U W=4U
+VDD vdd 0 DC 1.8
+
+
+
+
+.param ktrim=8
+Bpb0 pbit0 0 V=v(vdd)*(floor(ktrim/1)-2*floor(ktrim/2))
+Bpb1 pbit1 0 V=v(vdd)*(floor(ktrim/2)-2*floor(ktrim/4))
+Bpb2 pbit2 0 V=v(vdd)*(floor(ktrim/4)-2*floor(ktrim/8))
+Bpb3 pbit3 0 V=v(vdd)*(floor(ktrim/8)-2*floor(ktrim/16))
+Bnb0 nbit0 0 V=v(vdd)-v(pbit0)
+Bnb1 nbit1 0 V=v(vdd)-v(pbit1)
+Bnb2 nbit2 0 V=v(vdd)-v(pbit2)
+Bnb3 nbit3 0 V=v(vdd)-v(pbit3)
+.lib 'cmn018_assp_v1d3_usage.l' tt_lib
+.temp 27
+.options method=gear maxord=2 reltol=1e-4 abstol=1e-12 vntol=1e-6
+
+.control
+
+op
+print v(pd0) v(ref) v(pd1) v(sense) i(vdd)
+print @m.xm0n.mcore[id] @m.xm0p.mcore[id] @m.xm1n.mcore[id] @m.xm1p.mcore[id]
+destroy all
+dc Ipd0 0 5u 0.05u
+write custom#input#.plot v(ref) v(pd0)
+destroy all
+dc Ipd1 0 5u 0.05u
+write custom#output#.plot v(sense) v(pd1)
+destroy all
+ac dec 100 10 100meg
+let z0=mag(v(ref))/1000
+let z1=mag(v(sense))/1000
+let g0=db(v(ref)/v(ref)[0])
+let g1=db(v(sense)/v(sense)[0])
+write custom#small#.plot z0 z1 g0 g1
+destroy all
+destroy all
+reset
+
+exit
+.endc
+.END

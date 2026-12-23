@@ -1,0 +1,69 @@
+<Qucs Schematic 26.2.0>
+<Properties>
+  <View=0,0,1730,1214,0.54,0,0>
+  <Grid=10,10,0>
+  <DataSet=BiasIC_Drive.dat>
+  <DataDisplay=BiasIC_Drive.sch>
+  <OpenDisplay=0>
+  <Script=BiasIC_Drive.m>
+  <RunScript=0>
+  <showFrame=0>
+  <FrameText0=RoF>
+  <FrameText1=MZM>
+  <FrameText2=TSMC 180 nm>
+  <FrameText3=Thermal>
+</Properties>
+<Symbol>
+</Symbol>
+<Components>
+</Components>
+<Wires>
+</Wires>
+<Diagrams>
+  <Rect 113 342 412 204 3 #d6e1e8 1 00 0 0.15999 0.00001 0.16005 0 1.68 0.04 1.84 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "VDD (V)" "">
+    <"ngspice/run.tran.v(vdd)" #00776d 3 3 0 0 0>
+  </Rect>
+  <Rect 679 342 412 204 3 #d6e1e8 1 00 0 0.15999 0.00001 0.16005 0 -0.4 0.8 3.6 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "PGD, brake (V)" "">
+    <"ngspice/run.tran.v(pgd)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(brake)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 1245 342 412 204 3 #d6e1e8 1 00 0 0.16199 0.00014 0.16283 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "CSB, valid (V)" "">
+    <"ngspice/run.tran.v(csb)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(valid)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 113 704 412 204 3 #d6e1e8 1 00 0 0.31999 0.00001 0.32005 0 2.7 0.15 3.45 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "VH (V)" "">
+    <"ngspice/run.tran.v(vh)" #00776d 3 3 0 0 0>
+  </Rect>
+  <Rect 679 704 412 204 3 #d6e1e8 1 00 0 0.31999 0.00001 0.32005 0 -0.4 0.8 3.6 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "safe, brake (V)" "">
+    <"ngspice/run.tran.v(safe)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(brake)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 1245 704 412 204 3 #d6e1e8 1 00 0 0.32199 0.00014 0.32283 0 -0.2 0.4 2.2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "CSB, valid (V)" "">
+    <"ngspice/run.tran.v(csb)" #00776d 3 3 0 0 0>
+    <"ngspice/run.tran.v(valid)" #ae4916 2 3 0 1 0>
+  </Rect>
+  <Rect 113 1066 412 204 3 #d6e1e8 1 00 0 0 0.08 0.48 0 -2 8 38 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "Power (mW)" "">
+    <"ngspice/run.tran.heatmw" #00776d 3 3 0 0 0>
+  </Rect>
+  <Rect 679 1066 412 204 3 #d6e1e8 1 00 0 0 0.08 0.48 0 -100 25 25 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "Error (deg)" "">
+    <"ngspice/run.tran.errdeg" #00776d 3 3 0 0 0>
+  </Rect>
+  <Rect 1245 1066 412 204 3 #d6e1e8 1 00 0 0.4 0.016 0.48 0 -4 1 2 1 -1 1 1 315 0 225 1 0 0 "Time (s)" "Error (deg)" "">
+    <"ngspice/run.tran.errdeg" #00776d 3 3 0 0 0>
+  </Rect>
+</Diagrams>
+<Paintings>
+  <Text 24 6 19 #15354c 0 "方案 D    /    双路跌落与重新锁定">
+  <Text 869 15 12 #00776d 0 "TT，70 ℃    /    实线为前者，虚线为后者    ·    时间单位为秒">
+  <Line 18 53 1680 0 #b2c8d3 2 1>
+  <Text 28 80 14 #00776d 0 "01    核心电源跌落">
+  <Text 594 80 14 #275790 0 "02    撤销供电有效与加热关断">
+  <Text 1160 80 14 #275790 0 "03    核心恢复后重新读码">
+  <Text 28 442 14 #00776d 0 "04    加热电源跌落">
+  <Text 594 442 14 #275790 0 "05    主钳位与加热侧钳位">
+  <Text 1160 442 14 #275790 0 "06    加热电源恢复后重新读码">
+  <Text 28 804 14 #00776d 0 "07    加热功率">
+  <Text 594 804 14 #275790 0 "08    相位偏离 90°">
+  <Text 1160 804 14 #275790 0 "09    最后一次锁定">
+  <Text 26 1158 12 #15354c 0 "160 ms 核心降至 1.71 V，320 ms 加热电源降至 2.80 V。各自恢复后重新读码。时间单位为秒。">
+</Paintings>
