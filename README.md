@@ -407,10 +407,16 @@ cd /d C:\Users\__WINUSER__\Desktop\Projects\MZM_ABC_RevE_Claude\sim\MZM_RevE && 
 
 ## 9. 版本管理与备份（2026-12-23）
 
-本目录是 git 仓库，主分支 `main`，收录图纸、脚本和文档。
+本目录是 git 仓库，主分支 `main`，收录图纸、脚本和文档。GitHub 上的公开备份是 <https://github.com/wishlessable/MZM_ABC_RevE>，本地提交后运行 `git push` 即可更新，推上去的内容任何人都能看到。
 
 - **不入库**（见 `.gitignore`）：工艺库（`tsmc18.zip`、`cmn018*`）、复跑目录 `CandidateD\reruns`、数据集、波形和日志。这些只在本机。数据集可以在 Windows 上重跑得到，但 8.3 引用的历次正式波形没有备份。
 - **工艺参数不写进入库文件**：脚本运行时从本机工艺库读，说明里只写参数名。
 - **用户名**：图纸和脚本里的路径含 Windows 用户名。git 入库时自动换成占位符，检出时换回，工作区里的文件不变。规则只写在本机的 `.git\config`，由 `setup_repo.py` 设置。
 - **逐字节保存**：`.gitattributes` 关闭了换行转换，检出后自检清单和 8.1 的指纹仍然有效。部分文件含路径，所以前提是用户名相同。
-- **恢复**：克隆到 `C:\Users\<用户名>\Desktop\Projects\MZM_ABC_RevE_Claude`，在该目录运行一次 `C:\Python39\python.exe -X utf8 -B setup_repo.py`，再按第 2 节放好仿真软件和工艺模型。
+- **恢复**：在 `C:\Users\<用户名>\Desktop\Projects` 下运行下面三条，再按第 2 节放好仿真软件和工艺模型。文件夹名必须是 `MZM_ABC_RevE_Claude`（与 GitHub 上的仓库名不同），图纸里的器件库路径才对得上。
+
+```bat
+git clone https://github.com/wishlessable/MZM_ABC_RevE.git MZM_ABC_RevE_Claude
+cd MZM_ABC_RevE_Claude
+C:\Python39\python.exe -X utf8 -B setup_repo.py
+```
